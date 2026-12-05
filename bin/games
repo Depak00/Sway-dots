@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import subprocess, sys
+
+steamapps = Path.home() / ".local" / "share" / "Steam" / "steamapps"
+nids = {}
+
+for stap in steamapps.glob("*.acf"):
+    with open(stap) as f:
+        lines = f.readlines()
+        name = lines[4][10:-2]
+        if 'Proton' in name or 'Steam' in name:
+            continue
+        appid = lines[2][11:-2]
+        nids[name]=appid
+narr = []
+for n in nids:
+    narr.append(n)
+proc = subprocess.run(
+    ["fuzzel", "-d", "--minimal-lines"],
+    input="\n".join(sorted(narr)),
+    capture_output=True,
+    text=True,
+)
+choice = proc.stdout.rstrip('\n')
+if choice not in nids:
+    sys.exit(1)
+subprocess.run(["steam", f"steam://rungameid/{nids[choice]}"])

@@ -25,27 +25,10 @@ set $network nmrs
 # Notes
 set $notes simple-notes-desktop
 
-
-
-### Input configuration
-
-input type:touchpad {
-   dwt enabled
-   tap enabled
-   natural_scroll enabled
-   middle_emulation enabled
-}
-
-input type:keyboard {
-    xkb_layout "us,ru"
-    xkb_options "grp:caps_toggle"
-}
-
-focus_follows_mouse no
-
+include ~/.config/sway/config.d/input.conf
 include ~/.config/sway/config.d/autostart.conf
 include ~/.config/sway/config.d/bindings.conf
 include ~/.config/sway/config.d/decoration.conf
 include ~/.config/sway/config.d/rules.conf
 include ~/.config/sway/config.d/monitors.conf
-include ~/.config/sway/config.d/fx.conf
+# include ~/.config/sway/config.d/fx.conf

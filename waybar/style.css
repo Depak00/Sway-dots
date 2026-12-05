@@ -46,7 +46,7 @@ tooltip label {
 }
 
 #battery, #pulseaudio, #language, #network, #tray, #clock,
-#backlight, #scratchpad, #bluetooth, #custom-power, #mode, #window #custom-updates {
+#backlight, #scratchpad, #bluetooth, #custom-power, #mode {
     padding: 0 14px;
     margin: 4px 3px;
     background-color: @base;

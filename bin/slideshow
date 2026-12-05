@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+if [ "$1" = "-r" ]; then
+    sort_opt="-nr"
+    dir="${2:-.}"
+else
+    sort_opt="-n"
+    dir="${1:-.}"
+fi
+
+dir="${dir%/}"
+
+state_file="$dir/.imgviewer_state"
+
+last_img=""
+if [ -f "$state_file" ]; then
+    last_img=$(cat "$state_file")
+fi
+
+mapfile -d '' files < <(
+    fd -t f -0 \
+        -e jpg -e jpeg -e png -e bmp -e webp -e gif \
+        . "$dir" 2>/dev/null |
+    xargs -0 -r stat --printf='%Y %n\0' 2>/dev/null |
+    sort $sort_opt -z |
+    cut -z -d' ' -f2-
+)
+total=${#files[@]}
+echo "Всего файлов: $total"
+
+start_idx=0
+if [ -n "$last_img" ]; then
+    for i in "${!files[@]}"; do
+        if [ "${files[$i]}" = "$last_img" ]; then
+            start_idx=$i
+            break
+        fi
+    done
+fi
+
+for (( idx=start_idx; idx<total; idx++ )); do
+    img="${files[$idx]}"
+    current=$((idx + 1))
+    echo "($current/$total) Показываем: $img"
+    kitty +kitten icat --fit both "$img"
+    echo "$img" > "$state_file"
+    read -n 1 -s -r choice
+    if [ "$choice" = "q" ]; then
+        break
+    elif [ "$choice" = "m" ]; then
+        cp -- "$img" ~/Pictures/wallpapers/
+    fi
+done

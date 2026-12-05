@@ -59,7 +59,6 @@
     },
 
     "battery": {
-    	"bat": "BAT1",
         "states": {
             "warning": 30,
             "critical": 15
@@ -120,7 +119,7 @@
     },
     
 	"custom/updates": {
-	    "exec": "(checkupdates && yay -Qua) | wc -l",
+		"exec": "(checkupdates 2>/dev/null || true; yay -Qua 2>/dev/null || true) | wc -l",
 	    "interval": 360,
 	    "format": "  {}",
 	    "on-click": "kitty --class floating_term -e yay",
