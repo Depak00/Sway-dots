@@ -122,7 +122,7 @@
 		"exec": "(checkupdates 2>/dev/null || true; yay -Qua 2>/dev/null || true) | wc -l",
 	    "interval": 360,
 	    "format": "  {}",
-	    "on-click": "kitty --class floating_term -e yay",
+	    "on-click": "kitty --class floating_term -e yay --noconfirm",
 	    "tooltip": false
 	}
 }
